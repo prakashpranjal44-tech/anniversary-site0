@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #fff);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.heart {
+    font-size: 90px;
+    cursor: pointer;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.hidden {
+    display: none;
+}
+
+.photo {
+    width: 260px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    margin-top: 20px;
+}
+
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #e11d48;
+    margin-top: 20px;
+}
+
+.msg {
+    color: #555;
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+.floating-heart {
+    position: fixed;
+    color: #ff4d6d;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="start">
+        <h2>Click the Heart ❤️</h2>
+        <div class="heart" onclick="showLove()">❤️</div>
+        <p>From: Chotu 💌</p>
+    </div>
+
+    <div id="surprise" class="hidden">
+        <div class="title">Happy Marriage Anniversary</div>
+        <img src="file:///C:/Users/Shreya/Downloads/website/photo.jpg.jpeg" alt=" ">
+        <div class="msg">
+            Wishing you both a lifetime of love, happiness and togetherness 💖
+        </div>
+    </div>
+
+</div>
+
+<script>
+function showLove() {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("surprise").classList.remove("hidden");
+
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "floating-heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random() * 30) + "px";
+        heart.innerHTML = "❤️";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }, 400);
+}
+</script>
+
+</body>
+</html>
